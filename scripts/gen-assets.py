@@ -127,6 +127,8 @@ for th in THEMES:
         ["Glass-style native UI on wgpu: painter, ~100 widgets,", "OS materials, themes and accessibility."], "#7c9cff" if th == "dark" else "#4762d1"))
     open(f"{OUT}/lunepack-{th}.svg", "w").write(card(th, "lunepack", "Installer + updater",
         ["Package releases, build installers, ship signed", "updates, then apply them and restart the app."], THEMES[th]["rust"]))
+    open(f"{OUT}/lunecrypto-{th}.svg", "w").write(card(th, "lunecrypto", "Cryptography",
+        ["Post-quantum, hard-to-misuse crypto over established", "crates, for Rust, C, Go and JavaScript."], "#5cc98a" if th == "dark" else "#2f9a5e"))
 print("ok")
 
 def flow(theme):

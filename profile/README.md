@@ -34,6 +34,7 @@ were extracted so that every new app and tool can start from the same parts.
 |---|---|---|---|
 | [**luneui**](https://github.com/lune-rs/luneui) | Native glass UI toolkit | wgpu painter · ~100 widgets · OS glass · themes · AccessKit | macOS · Windows, Linux (build-checked) |
 | [**lunepack**](https://github.com/lune-rs/lunepack) | Installer, packager and auto-updater | signed feeds · resumable downloads · rollback · native installers | Linux · Windows · macOS (newest) |
+| [**lunecrypto**](https://github.com/lune-rs/lunecrypto) | Cryptography library | post-quantum defaults · sealed boxes · 1:1 sessions · MLS groups · C, Go and JS bindings | anywhere Rust builds · wasm32 · iOS and Android (C ABI, build-checked) |
 
 ---
 
@@ -105,14 +106,46 @@ git clone https://github.com/lune-rs/lunepack && cd lunepack
 cargo run -p lunepack-cli -- --help
 ```
 
+---
+
+<a href="https://github.com/lune-rs/lunecrypto">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lune-rs/.github/main/profile/assets/lunecrypto-dark.svg">
+    <img alt="lunecrypto: cryptography" src="https://raw.githubusercontent.com/lune-rs/.github/main/profile/assets/lunecrypto-light.svg" width="560">
+  </picture>
+</a>
+
+The cryptography library for every lune-rs project: a thin Rust wrapper over established crates with
+**one small API that is hard to misuse**, usable from Rust, C, Go and JavaScript/TypeScript, and
+documented so that an AI agent picks the right function. Pre-release: the API freezes at 1.0, and
+several wrapped crates have no independent audit ([security page](https://github.com/lune-rs/lunecrypto/blob/main/docs/guide/security.md)).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lune-rs/lunecrypto/main/docs/images/readme/layers-dark.svg">
+    <img alt="lunecrypto layers: your app calls a binding, the binding calls the facade, the facade composes the core traits with one backend of adapters over third-party crates" src="https://raw.githubusercontent.com/lune-rs/lunecrypto/main/docs/images/readme/layers-light.svg" width="100%">
+  </picture>
+</p>
+
+- 🛡️ **Misuse-resistant** — no caller-chosen nonces, typed keys, one default per task, and one opaque error for every failed decryption or verification.
+- ⚛️ **Post-quantum by default** — ML-DSA signatures, X-Wing (X25519 + ML-KEM) key encapsulation, HPKE sealed boxes and key agreement.
+- 💬 **End-to-end protocols** — PQXDH 1:1 sessions over vodozemac's Double Ratchet, and MLS (RFC 9420) groups over openmls.
+- 🧪 **Proven against upstream vectors** — Wycheproof, NIST ACVP and RFC vectors, contract suites for every backend and binding, and frozen golden files for every wire format.
+- 🌐 **Every language** — a C ABI with a generated header, a Go module and an npm package over WASM, each with an example per task.
+
+```bash
+git clone https://github.com/lune-rs/lunecrypto && cd lunecrypto
+cargo run -p lunecrypto --example encrypt
+```
+
 ## 🧭 How it fits together
 
 ```
-          your app / tool
-        ┌───────┴────────┐
-        ▼                ▼
-     luneui  ◀──────  lunepack        (lunepack's installer and update screens
-   (the UI)         (ship + update)    are drawn with luneui)
+               your app / tool
+        ┌──────────┼──────────────┐
+        ▼          ▼              ▼
+     luneui  ◀──  lunepack     lunecrypto    (lunepack's installer and update screens
+   (the UI)    (ship + update)  (crypto)      are drawn with luneui)
 ```
 
 Apps depend on the libraries, never the other way round. Inside each library the same shape repeats:
@@ -137,6 +170,7 @@ The libraries are **not on crates.io yet** (APIs still move). Depend on them by 
 [dependencies]
 lune-ui  = { git = "https://github.com/lune-rs/luneui" }
 lunepack = { git = "https://github.com/lune-rs/lunepack" }
+lunecrypto = { git = "https://github.com/lune-rs/lunecrypto" }
 ```
 
 Each repo's README covers its toolchain, build gate and integration guide —
