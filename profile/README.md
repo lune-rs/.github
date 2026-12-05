@@ -20,8 +20,8 @@
   <img alt="Status" src="https://img.shields.io/badge/status-in%20development-c9a227?style=flat-square">
 </p>
 
-**lune-rs** is a family of Rust libraries that power a set of native desktop apps and developer
-tools: the shared foundations that would otherwise be rewritten in every app. Each library is
+**lune-rs** is a family of Rust libraries for building native apps and developer tools, on the desktop
+and beyond: the shared foundations that would otherwise be rewritten in every app. Each library is
 written in Rust, keeps its core free of I/O so it can be tested without a GPU, a network or a
 real filesystem, and is app-agnostic: nothing in a library knows which app is using it.
 
