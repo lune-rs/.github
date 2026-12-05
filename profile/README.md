@@ -22,7 +22,7 @@
 
 **lune-rs** is a family of Rust libraries that power a set of native desktop apps and developer
 tools: the shared foundations that would otherwise be rewritten in every app. Each library is
-written purely in Rust, keeps its core free of I/O so it can be tested without a GPU, a network or a
+written in Rust, keeps its core free of I/O so it can be tested without a GPU, a network or a
 real filesystem, and is app-agnostic: nothing in a library knows which app is using it.
 
 The libraries grew out of real apps (the **Lunegit** git client and the **Luneterm** terminal) and
@@ -32,9 +32,9 @@ were extracted so that every new app and tool can start from the same parts.
 
 | Library | What it is | Highlights | Platforms |
 |---|---|---|---|
-| [**luneui**](https://github.com/lune-rs/luneui) | Native glass UI toolkit | wgpu painter · ~100 widgets · OS glass · themes · AccessKit | macOS · Windows, Linux (build-checked) |
-| [**lunepack**](https://github.com/lune-rs/lunepack) | Installer, packager and auto-updater | signed feeds · resumable downloads · rollback · native installers | Linux · Windows · macOS (newest) |
-| [**lunecrypto**](https://github.com/lune-rs/lunecrypto) | Cryptography library | post-quantum defaults · sealed boxes · 1:1 sessions · MLS groups · C, Go and JS bindings | anywhere Rust builds · wasm32 · iOS and Android (C ABI, build-checked) |
+| [**luneui**](https://github.com/lune-rs/luneui) | Native glass UI toolkit | wgpu painter · 110+ components · OS glass · touch · themes · AccessKit | macOS · Windows, Linux (less used) · iOS, Android (simulator, emulator) · web |
+| [**lunepack**](https://github.com/lune-rs/lunepack) | Installer, packager and auto-updater | signed feeds · full and delta updates · rollback · native installers · 0.1.0, unpublished | Windows · macOS · Linux |
+| [**lunecrypto**](https://github.com/lune-rs/lunecrypto) | Cryptography library | post-quantum defaults · sealed boxes · 1:1 sessions · MLS groups · C, Go and JS bindings · 1.0.0, frozen, unpublished | anywhere Rust builds · wasm32 · iOS and Android (C ABI, build-checked) |
 
 ---
 
@@ -45,8 +45,8 @@ were extracted so that every new app and tool can start from the same parts.
   </picture>
 </a>
 
-A UI toolkit for glass-style desktop apps: an immediate-mode painter on [wgpu](https://wgpu.rs),
-close to 100 catalogued components, OS glass materials, window helpers and theme tokens.
+A UI toolkit for glass-style apps on the desktop, on phones and in a browser: an immediate-mode painter on [wgpu](https://wgpu.rs),
+over 110 catalogued components, OS glass materials, touch and gestures, window helpers and theme tokens.
 **No web engine and no CSS** — styles are Rust values.
 
 <p align="center">
@@ -69,6 +69,7 @@ close to 100 catalogued components, OS glass materials, window helpers and theme
 - 🪟 **Glass** — every in-window surface frosts the content behind it; the window itself can use macOS vibrancy or Windows acrylic / Mica.
 - 🌗 **Themes** — one `Theme` value colours everything; load one from JSON or use the built-in dark preset.
 - 🖥️ **Platform pieces** — caption buttons, window edges, a tray item with its popover, clipboard.
+- 📱 **Phones and web** — runs in the iOS Simulator and an Android emulator (no real device yet), and in a browser on WebGPU or WebGL2 (checked in Chromium only).
 
 ```bash
 git clone https://github.com/lune-rs/luneui && cd luneui
@@ -84,9 +85,10 @@ cargo run -p gallery     # every component, live, with knobs
   </picture>
 </a>
 
-A pure-Rust framework for shipping desktop apps: package a release, sign it, publish a feed, and
+A pure-Rust framework for shipping desktop apps: package a release, sign it, publish a feed to any static host, and
 let the app check, download, stage and apply the update itself — then restart into the new version,
 and roll back if it does not come up healthy.
+Apps in other languages use it through a C library or the runtime's command line. Version 0.1.0, not yet released.
 
 <p align="center">
   <picture>
@@ -96,10 +98,10 @@ and roll back if it does not come up healthy.
 </p>
 
 - 🔐 **Trust first** — signed feeds and manifests (Ed25519, DSSE envelopes), root key rotation, freshness and rollback floors, with a written [threat model](https://github.com/lune-rs/lunepack/blob/main/docs/THREAT-MODEL.md).
-- 📦 **Packager CLI** — `lunepack init`, `keys`, `pack`, `feed`, `verify`, `inspect`, `setup`; works on any app's build output and verifies every file it writes.
-- ⬇️ **Update client** — `check`, `download`, `stage` as executor-agnostic futures (tokio, smol or none), resumable range downloads, cancel at any point, crash-safe state.
+- 📦 **Packager CLI** — `lunepack init`, `keys`, `pack`, `feed`, `publish`, `verify`, `inspect`, `setup`, `prebuilt`; works on any app's build output and verifies every file it writes.
+- ⬇️ **Update client** — `check`, `download`, `stage` as executor-agnostic futures (tokio, smol or none), full and delta updates, resumable range downloads, cancel at any point, crash-safe state.
 - 🔁 **Apply and restart** — a small runtime swaps versions, supervises the new one and rolls back if it fails.
-- 💿 **Installers** — Linux setup files, Windows per-user installs with a launcher stub, macOS `.dmg` / `.zip` bundles, with an install UI drawn by **luneui**.
+- 💿 **Installers** — Windows `Setup.exe`, macOS `.dmg` / `.zip` / `.pkg` and Linux setup files, per user or for all users, with an install UI drawn by **luneui**.
 
 ```bash
 git clone https://github.com/lune-rs/lunepack && cd lunepack
@@ -117,8 +119,8 @@ cargo run -p lunepack-cli -- --help
 
 The cryptography library for every lune-rs project: a thin Rust wrapper over established crates with
 **one small API that is hard to misuse**, usable from Rust, C, Go and JavaScript/TypeScript, and
-documented so that an AI agent picks the right function. Pre-release: the API freezes at 1.0, and
-several wrapped crates have no independent audit ([security page](https://github.com/lune-rs/lunecrypto/blob/main/docs/guide/security.md)).
+documented so that an AI agent picks the right function. Version 1.0.0: the APIs and wire formats are
+frozen. Not yet published to crates.io, a Go proxy or npm, and several wrapped crates have no independent audit ([security page](https://github.com/lune-rs/lunecrypto/blob/main/docs/guide/security.md)).
 
 <p align="center">
   <picture>
@@ -156,15 +158,15 @@ a **core** of pure logic, **adapters** for the GPU, the OS, the network and the 
 
 | | |
 |---|---|
-| 🦀 **Purely Rust** | No web engine and no C++ UI framework. `unsafe` lives only in the small OS adapter crates, each block with a `// SAFETY:` note. |
+| 🦀 **Purely Rust** | No web engine and no C++ UI framework. `unsafe` is confined to OS adapter and FFI crates. |
 | 🧪 **Pure cores, swappable adapters** | Cores never read the clock, the environment, the network or the disk. Every seam has a fake and a contract test, so widgets and update flows are tested without a GPU or a server. |
 | 🎯 **Deterministic** | The same input gives the same frame, the same pack and the same bytes. In luneui, every drawing change must pass a pixel gate over rendered scenes. |
 | 🧭 **App-agnostic** | No app or domain words in library code, and dependency directions are fixed; both are enforced by boundary checks. |
-| 📝 **Decisions written down** | Each repo keeps `docs/STATE.md` (where things are), `docs/DECISIONS.md` (what was decided and why) and an architecture doc — readable by people and coding agents alike. |
+| 📝 **Documented** | Each repo's README and `docs/` cover its design and how to use it, for people and coding agents alike. |
 
 ## 🚀 Using a library
 
-The libraries are **not on crates.io yet** (APIs still move). Depend on them by git:
+The libraries are **not on crates.io yet**. Depend on them by git:
 
 ```toml
 [dependencies]

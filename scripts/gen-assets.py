@@ -124,7 +124,7 @@ os.makedirs(OUT, exist_ok=True)
 for th in THEMES:
     open(f"{OUT}/banner-{th}.svg", "w").write(banner(th))
     open(f"{OUT}/luneui-{th}.svg", "w").write(card(th, "luneui", "UI toolkit",
-        ["Glass-style native UI on wgpu: painter, ~100 widgets,", "OS materials, themes and accessibility."], "#7c9cff" if th == "dark" else "#4762d1"))
+        ["Glass-style native UI on wgpu: painter, 110+ components,", "OS materials, themes and accessibility."], "#7c9cff" if th == "dark" else "#4762d1"))
     open(f"{OUT}/lunepack-{th}.svg", "w").write(card(th, "lunepack", "Installer + updater",
         ["Package releases, build installers, ship signed", "updates, then apply them and restart the app."], THEMES[th]["rust"]))
     open(f"{OUT}/lunecrypto-{th}.svg", "w").write(card(th, "lunecrypto", "Cryptography",
